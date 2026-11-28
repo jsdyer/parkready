@@ -161,6 +161,10 @@ def park_content(park, items, snapshot, peers, group):
         for name, detail in notes:
             body.append(f'<details id="{facility_anchor(name)}"><summary>{escape(name)}</summary>{paragraphs(detail)}</details>')
         body.append('</section>')
+    if park["id"] == 307:  # Bear Creek Park on Okanagan Lake
+        body.append('<p>For landscape history around the lake, explore '
+                    + a('https://coolcode.ca/firefootprints/places/kelowna-bc/', 'mapped fires near Kelowna')
+                    + '. Distances are measured from the Kelowna community point. Check BC Parks for conditions at Bear Creek.</p>')
     body.append('<section><h2>Compare other parks</h2><ul>')
     for slug, other in peers:
         if other['id'] != park['id']:
@@ -174,6 +178,11 @@ def region_content(group, rows, snapshot):
     body = [f'<p class="trail">{a("../", "All BC park guides")}</p>',
             f'<h1>{escape(group["name"])} park trip planner</h1><p class="lead">{escape(group["intro"])}</p>',
             stamp(snapshot)]
+    if group.get("fire_history_places"):
+        links = [a('https://coolcode.ca/firefootprints/places/' + name.lower().replace(' ', '-') + '-bc/', name)
+                 for name in group["fire_history_places"]]
+        body.append('<p>Explore historical fire perimeters around ' + ' or '.join(links)
+                    + '. Each distance is measured from the named community. Use the official park advisories for current conditions.</p>')
     facility_links = []
     for topic in ['Drinking water', 'Accessibility information', 'Showers', 'Electrical hook-ups', 'Boat launch']:
         matches = [a('../'+slug+'/#'+facility_anchor(topic), park['name']) for slug, park in rows

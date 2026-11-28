@@ -23,6 +23,7 @@ def main():
                 context=browser.new_context(viewport={'width':1280,'height':1000},accept_downloads=True)
                 page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/parkready/')
+                assert page.get_by_role("link", name="mapped fires near Kelowna").get_attribute("href") == "https://coolcode.ca/firefootprints/places/kelowna-bc/"
                 page.locator('.park-card').first.wait_for()
                 assert 'protected areas' in page.locator('#stats').inner_text()
                 page.locator('#search').fill('Golden Ears')

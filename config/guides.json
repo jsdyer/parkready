@@ -54,7 +54,11 @@
       "monck-park": 46,
       "ec-manning-park": 33,
       "cathedral-park": 199
-    }
+    },
+    "fire_history_places": [
+      "Kelowna",
+      "Kamloops"
+    ]
   },
   {
     "slug": "kootenays",
@@ -79,7 +83,10 @@
       "wells-gray-park": 24,
       "mount-robson-park": 2,
       "whiskers-point-park": 78
-    }
+    },
+    "fire_history_places": [
+      "Williams Lake"
+    ]
   },
   {
     "slug": "northern-bc",
@@ -90,6 +97,9 @@
       "liard-river-hot-springs-park": 92,
       "muncho-lake-park": 93,
       "stone-mountain-park": 94
-    }
+    },
+    "fire_history_places": [
+      "Fort Nelson"
+    ]
   }
 ]
