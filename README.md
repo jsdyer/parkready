@@ -5,6 +5,8 @@ A fast, free BC park planning check at **[coolcode.ca/parkready](https://coolcod
 <!-- coolcode:guide -->
 Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling.
 The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities.
+
+The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions.
 <!-- /coolcode:guide -->
 
 ## What the data means
