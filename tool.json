@@ -36,6 +36,19 @@
           ],
           "unit": "protected areas"
         }
+      },
+      {
+        "url": "https://coolcode.ca/parkready/data/recreation-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Recreation campsite inventory checked (weekly)",
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "recreation sites"
+        }
       }
     ]
   },

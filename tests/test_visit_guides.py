@@ -56,6 +56,8 @@ class ParkGuides(unittest.TestCase):
             (root/'data/recreation.json').write_text(json.dumps({'checked':'2026-11-30','sites':[['REC01','Creek','District',2]]}))
             page = write_guides(root, root, data, tool, '{{GUIDE_PATHS}}', True)
             self.assertEqual(json.loads(page), {'987654':'extra'})
+            self.assertEqual(json.loads((root/'data/recreation-status.json').read_text()),
+                             {'checked_at':'2026-11-30','count':1})
             urls = [node.text for node in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
             self.assertEqual(len(set(urls)), 4)
             self.assertFalse((root/'records/absent').exists())

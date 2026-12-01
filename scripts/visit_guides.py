@@ -244,6 +244,8 @@ def write_guides(stage, root, snapshot, tool, home, on_coolcode):
     directory = ['<h1>BC park visit guides</h1><p class="lead">Choose a region to compare entrances, gate details and facilities. '
                  'Open a park for dated notices or choose your own date in the trip planner.</p>', stamp(snapshot)]
     campsites = json.loads((root/'data/recreation.json').read_text())
+    recreation_status = {'checked_at':campsites['checked'], 'count':len(campsites['sites'])}
+    (stage/'data/recreation-status.json').write_text(json.dumps(recreation_status)+'\n', encoding='utf-8')
     emit(recreation.SLUG, *recreation.content(campsites))
     directory.append('<p>'+a(recreation.SLUG+'/', 'Browse BC recreation sites with defined campsites')+'</p>')
     for group in groups:

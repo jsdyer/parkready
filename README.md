@@ -65,3 +65,5 @@ Edit `config/source.json` for pagination bounds, the stale threshold and example
 Software: MIT. Source content: BC Parks, linked and attributed above.
 
 The [Recreation Polygons](https://catalogue.data.gov.bc.ca/dataset/recreation-polygons) companion keeps active recreation-site projects with a positive defined campsite count. The hourly publication checks this source once per week. Run `python3 scripts/recreation.py` to refresh it directly and `python3 scripts/build.py` to publish the saved edition offline.
+
+The [campsite inventory status](https://coolcode.ca/parkready/data/recreation-status.json) is built from the same Recreation Polygons edition as the campsite directory. Its `checked_at` field is the UTC date on which the weekly inventory collection succeeded. Its `count` field is the number of distinct qualifying recreation site IDs. Hourly BC Parks checks have their own date and count in `data/status.json`.
