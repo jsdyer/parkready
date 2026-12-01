@@ -169,4 +169,7 @@ def refresh(root=ROOT, fetch=request_json):
         for filename in ['index.json','status.json']:os.replace(directory/filename,root/'data'/filename)
     print(f'Validated {len(parks)} protected areas and {len(advisories)} published advisories; checked {now}')
 
-if __name__=='__main__':refresh()
+if __name__=='__main__':
+    import recreation
+    recreation.refresh()
+    refresh()

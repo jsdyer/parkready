@@ -1,4 +1,5 @@
 """Render park and regional visit guides from the same validated edition as the planner."""
+import recreation
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -242,6 +243,9 @@ def write_guides(stage, root, snapshot, tool, home, on_coolcode):
 
     directory = ['<h1>BC park visit guides</h1><p class="lead">Choose a region to compare entrances, gate details and facilities. '
                  'Open a park for dated notices or choose your own date in the trip planner.</p>', stamp(snapshot)]
+    campsites = json.loads((root/'data/recreation.json').read_text())
+    emit(recreation.SLUG, *recreation.content(campsites))
+    directory.append('<p>'+a(recreation.SLUG+'/', 'Browse BC recreation sites with defined campsites')+'</p>')
     for group in groups:
         rows = [(slug, parks[ident]) for slug, ident in group['parks'].items() if ident in parks]
         if not rows:

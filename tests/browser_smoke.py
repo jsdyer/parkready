@@ -66,6 +66,8 @@ def main():
                 assert static.locator('h1').inner_text() == 'Golden Ears Park visit guide'
                 assert static.get_by_role('link',name='Check the official park page').get_attribute('href') == 'https://bcparks.ca/golden-ears-park/'
                 assert static.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                static.goto(f'http://127.0.0.1:{server.server_port}/parkready/records/bc-recreation-campsites/')
+                assert static.get_by_role('link',name='Elk Creek',exact=True).first.get_attribute('href').startswith('https://www.sitesandtrailsbc.ca/resource/REC')
                 guide_browser.close()
                 # A transport failure must not create an empty-but-apparently-healthy catalogue.
                 failed=context.new_page();failed.route('**/data/index.json',lambda route:route.fulfill(status=503,body='Unavailable'))

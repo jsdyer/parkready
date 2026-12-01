@@ -20,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe.",
+    "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe. BC Recreation Polygons supplies a weekly directory of defined campsites.",
     "cadence": "Hourly",
     "probes": [
       {
@@ -42,5 +42,11 @@
   "result_directory": {
     "path": "records/",
     "title": "BC park visit guides and regional comparisons"
-  }
+  },
+  "use_cases": [
+    {
+      "title": "BC recreation sites with defined campsites",
+      "path": "records/bc-recreation-campsites/"
+    }
+  ]
 }

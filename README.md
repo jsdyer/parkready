@@ -7,6 +7,7 @@ Browse BC park visit guides by region to compare entrances and facilities. At Go
 The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities.
 
 The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions.
+Browse Crown-land recreation sites by natural resource district and defined campsite count. Open the official site listing for closures, access and fees.
 <!-- /coolcode:guide -->
 
 ## What the data means
@@ -62,3 +63,5 @@ To include another destination, find its numeric `id` in `data/index.json` and a
 Edit `config/source.json` for pagination bounds, the stale threshold and example searches. Examples are suggestions only and do not restrict coverage. Source-host changes require reviewing the adapter. Keep `tool.json`, source notes, tests and the hub collector registry consistent when changing cadence, paths or source semantics. GitHub Pages uses GitHub Actions; the Cloudflare Worker routes `/parkready/` to the Pages project.
 
 Software: MIT. Source content: BC Parks, linked and attributed above.
+
+The [Recreation Polygons](https://catalogue.data.gov.bc.ca/dataset/recreation-polygons) companion keeps active recreation-site projects with a positive defined campsite count. The hourly publication checks this source once per week. Run `python3 scripts/recreation.py` to refresh it directly and `python3 scripts/build.py` to publish the saved edition offline.

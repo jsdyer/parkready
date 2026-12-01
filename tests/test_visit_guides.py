@@ -52,10 +52,12 @@ class ParkGuides(unittest.TestCase):
             root = Path(td); (root/'config').mkdir()
             (root/'config/guides.json').write_text(json.dumps([{'slug':'new-area','name':'Additional parks','intro':'Compare parks.',
                                             'parks':{'extra':987654,'absent':12345}}]))
+            (root/'data').mkdir()
+            (root/'data/recreation.json').write_text(json.dumps({'checked':'2026-11-30','sites':[['REC01','Creek','District',2]]}))
             page = write_guides(root, root, data, tool, '{{GUIDE_PATHS}}', True)
             self.assertEqual(json.loads(page), {'987654':'extra'})
             urls = [node.text for node in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-            self.assertEqual(len(set(urls)), 3)
+            self.assertEqual(len(set(urls)), 4)
             self.assertFalse((root/'records/absent').exists())
             for url in urls:
                 relative = url.removeprefix('https://coolcode.ca/parkready/')
