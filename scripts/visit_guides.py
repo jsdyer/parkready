@@ -1,4 +1,5 @@
 """Render park and regional visit guides from the same validated edition as the planner."""
+import alberta
 import recreation
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -231,6 +232,8 @@ def write_guides(stage, root, snapshot, tool, home, on_coolcode):
             canonical = f'<link rel="canonical" href="{escape(url)}">'
             metrics = '<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>'
             ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
+        official = (a(alberta.CAMPING, 'Official Alberta public-land camping information') if slug == alberta.SLUG
+                    else a(ADVISORIES, 'Official BC Parks advisories'))
         html = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Park Ready</title>
 <meta name="description" content="{escape(description, quote=True)}">{canonical}
@@ -238,11 +241,13 @@ def write_guides(stage, root, snapshot, tool, home, on_coolcode):
 <body data-tool-id="{escape(tool["id"])}"><a class="skip" href="#main">Skip to guide</a>
 <header><nav class="nav">{a(prefix, 'Park Ready')}{a('https://coolcode.ca/', 'CoolCode.ca')}</nav></header>
 <main class="visit-guide" id="main">{content}</main>
-<footer>{a(prefix, 'Search the full BC Parks catalogue')}{a(ADVISORIES,'Official BC Parks advisories')}</footer></body></html>'''
+<footer>{a(prefix, 'Search the full BC Parks catalogue')}{official}</footer></body></html>'''
         (target/'index.html').write_text(html, encoding='utf-8')
 
-    directory = ['<h1>BC park visit guides</h1><p class="lead">Choose a region to compare entrances, gate details and facilities. '
+    directory = ['<h1>BC park visit guides and Alberta camping</h1><p class="lead">Choose a region to compare entrances, gate details and facilities. '
                  'Open a park for dated notices or choose your own date in the trip planner.</p>', stamp(snapshot)]
+    emit(alberta.SLUG, *alberta.content(root))
+    directory.append('<p>'+a(alberta.SLUG+'/', 'Compare Alberta public-land camping passes and campground fees')+'</p>')
     campsites = json.loads((root/'data/recreation.json').read_text())
     recreation_status = {'checked_at':campsites['checked'], 'count':len(campsites['sites'])}
     (stage/'data/recreation-status.json').write_text(json.dumps(recreation_status)+'\n', encoding='utf-8')
@@ -268,7 +273,7 @@ def write_guides(stage, root, snapshot, tool, home, on_coolcode):
              region_content(group, rows, snapshot))
     if not assigned:
         raise ValueError('No reviewed park found in the current source edition')
-    emit('', 'BC park visit guides by region', 'Compare entrance information, seasonal gate dates and facility notes for BC Parks destinations by region.',
+    emit('', 'BC park visit guides and Alberta camping', 'Explore BC Parks by region, browse BC recreation sites and compare Alberta public-land passes and campground fees.',
          ''.join(directory))
     if on_coolcode:
         ET.ElementTree(sitemap).write(stage/'sitemap.xml', encoding='utf-8', xml_declaration=True)

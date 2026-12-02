@@ -1,5 +1,6 @@
 from datetime import date
 import json
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -52,6 +53,7 @@ class ParkGuides(unittest.TestCase):
             root = Path(td); (root/'config').mkdir()
             (root/'config/guides.json').write_text(json.dumps([{'slug':'new-area','name':'Additional parks','intro':'Compare parks.',
                                             'parks':{'extra':987654,'absent':12345}}]))
+            shutil.copy(ROOT/'config/alberta-camping.json', root/'config')
             (root/'data').mkdir()
             (root/'data/recreation.json').write_text(json.dumps({'checked':'2026-11-30','sites':[['REC01','Creek','District',2]]}))
             page = write_guides(root, root, data, tool, '{{GUIDE_PATHS}}', True)
@@ -59,7 +61,7 @@ class ParkGuides(unittest.TestCase):
             self.assertEqual(json.loads((root/'data/recreation-status.json').read_text()),
                              {'checked_at':'2026-11-30','count':1})
             urls = [node.text for node in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
-            self.assertEqual(len(set(urls)), 4)
+            self.assertEqual(len(set(urls)), 5)
             self.assertFalse((root/'records/absent').exists())
             for url in urls:
                 relative = url.removeprefix('https://coolcode.ca/parkready/')

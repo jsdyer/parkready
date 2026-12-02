@@ -8,6 +8,7 @@ The Okanagan, Cariboo and northern regional guides link to historical fire perim
 
 The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions.
 Browse Crown-land recreation sites by natural resource district and defined campsite count. Open the official site listing for closures, access and fees.
+For Alberta, choose your group size and trip length to compare the Eastern Slopes camping pass with nightly charges at Waiparous Creek and Interlakes. Check the separate vehicle pass at Interlakes.
 <!-- /coolcode:guide -->
 
 ## What the data means
@@ -67,3 +68,10 @@ Software: MIT. Source content: BC Parks, linked and attributed above.
 The [Recreation Polygons](https://catalogue.data.gov.bc.ca/dataset/recreation-polygons) companion keeps active recreation-site projects with a positive defined campsite count. The hourly publication checks this source once per week. Run `python3 scripts/recreation.py` to refresh it directly and `python3 scripts/build.py` to publish the saved edition offline.
 
 The [campsite inventory status](https://coolcode.ca/parkready/data/recreation-status.json) is built from the same Recreation Polygons edition as the campsite directory. Its `checked_at` field is the UTC date on which the weekly inventory collection succeeded. Its `count` field is the number of distinct qualifying recreation site IDs. Hourly BC Parks checks have their own date and count in `data/status.json`.
+
+
+## Alberta camping comparison
+
+The [Alberta camping guide](https://coolcode.ca/parkready/records/alberta-public-land-camping/) compares three Eastern Slopes public-land locations and two established campgrounds. The initial two-adult, three-night comparison works without JavaScript. Changing the party and length recalculates base camping charges using the reviewed rates. Site, parking and processing charges have distinct units.
+
+Official Alberta public-land zone and Alberta Parks pages are linked beside each location. Review the parking boundary, rates, exemptions and local rules from the linked provincial pages when updating `config/alberta-camping.json` and the explanation in `scripts/alberta.py`. Advance the review date only after checking all five sources and both pass pages. The BC collection schedule does not update Alberta rules.

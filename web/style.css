@@ -752,3 +752,7 @@ dl.dates dd {
 .visit-guide .stops p { margin: .4rem 0; }
 .visit-guide .notice-list li { margin-bottom: .65rem; }
 .visit-guide p { overflow-wrap: anywhere; }
+#camp-cost:not([hidden]) { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
+#camp-cost label { display: grid; gap: .3rem; }
+.camp-table { width: 100%; border-collapse: collapse; }
+.camp-table th, .camp-table td { padding: .5rem .25rem; text-align: left; border-bottom: 1px solid var(--line); }

@@ -1,0 +1,34 @@
+{
+  "reviewed": "2026-12-02",
+  "short_pass": 20,
+  "annual_pass": 30,
+  "areas": [
+    {
+      "slug": "stud-creek", "name": "Stud Creek Road", "region": "Ghost Public Land Use Zone",
+      "details": "Along the 16 km stretch of Stud Creek Road from the zone entrance, campers must use the designated nodes. These first-come sites have no services. Take water and use the provincial map to identify the nodes.",
+      "url": "https://www.alberta.ca/ghost"
+    },
+    {
+      "slug": "willow-creek", "name": "Willow Creek", "region": "Livingstone Public Land Use Zone",
+      "details": "Along Willow Creek, camping is restricted to the designated nodes shown on the zone map. Sites are first-come and have no services. Fires are restricted to designated nodes and fire bans can still apply.",
+      "url": "https://www.alberta.ca/livingstone"
+    },
+    {
+      "slug": "panther-corners", "name": "Panther Corners", "region": "Bighorn Backcountry",
+      "details": "For random camping, leave at least 100 metres from a lakeshore and one kilometre from a public land recreation area or provincial recreation area. The zone prohibits off-highway and over-snow vehicles. Consult the zone map and posted access restrictions.",
+      "url": "https://www.alberta.ca/panther-corners"
+    },
+    {
+      "slug": "waiparous-creek", "name": "Waiparous Creek Campground", "region": "Waiparous Creek Provincial Recreation Area",
+      "nightly": 40,
+      "details": "Alberta Parks lists unserviced, first-come campsites with pit or vault toilets. The Ghost area is outside the Kananaskis Conservation Pass requirement. Check the campground page for its operating season and alerts.",
+      "url": "https://www.albertaparks.ca/parks/kananaskis/waiparous-creek-pra/information-facilities/camping/waiparous-creek/"
+    },
+    {
+      "slug": "interlakes", "name": "Interlakes Campground", "region": "Peter Lougheed Provincial Park",
+      "nightly": 31,
+      "details": "On Lower Kananaskis Lake, Alberta Parks lists unserviced sites with a mix of reservable and first-come camping. Bring drinking water. Parking here normally also requires a Kananaskis Conservation Pass for each applicable vehicle.",
+      "url": "https://www.albertaparks.ca/parks/kananaskis/peter-lougheed-pp/information-facilities/camping/interlakes/"
+    }
+  ]
+}

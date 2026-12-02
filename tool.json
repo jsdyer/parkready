@@ -1,7 +1,7 @@
 {
   "id": "parkready",
   "title": "Park Ready",
-  "description": "Check BC park advisories, gate dates and facilities before you go. Search the full BC Parks catalogue and save a local visit plan.",
+  "description": "Check BC park advisories, gates and facilities, or compare Alberta public-land camping passes and campground fees.",
   "category": "places",
   "tags": [
     "BC",
@@ -11,7 +11,9 @@
     "camping",
     "hiking",
     "day trips",
-    "gate dates"
+    "gate dates",
+    "Alberta",
+    "camping passes"
   ],
   "icon": "map",
   "url": "/parkready/",
@@ -20,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe. BC Recreation Polygons supplies a weekly directory of defined campsites.",
+    "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe. BC Recreation Polygons supplies a weekly directory of defined campsites. Alberta camping rates and local rules are reviewed separately and dated on the guide.",
     "cadence": "Hourly",
     "probes": [
       {
@@ -54,12 +56,16 @@
   },
   "result_directory": {
     "path": "records/",
-    "title": "BC park visit guides and regional comparisons"
+    "title": "BC park visit guides and Alberta camping"
   },
   "use_cases": [
     {
       "title": "BC recreation sites with defined campsites",
       "path": "records/bc-recreation-campsites/"
+    },
+    {
+      "title": "Alberta public-land camping passes and campground fees",
+      "path": "records/alberta-public-land-camping/"
     }
   ]
 }

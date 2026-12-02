@@ -68,6 +68,18 @@ def main():
                 assert static.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 static.goto(f'http://127.0.0.1:{server.server_port}/parkready/records/bc-recreation-campsites/')
                 assert static.get_by_role('link',name='Elk Creek',exact=True).first.get_attribute('href').startswith('https://www.sitesandtrailsbc.ca/resource/REC')
+                camp_url = f'http://127.0.0.1:{server.server_port}/parkready/records/alberta-public-land-camping/'
+                static.goto(camp_url)
+                assert static.locator('[data-amount]').all_text_contents() == ['$40', '$40', '$40', '$120', '$93']
+                assert static.locator('#camp-cost').is_hidden()
+                assert static.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.goto(camp_url)
+                page.locator('#camp-adults').select_option('1')
+                page.locator('#camp-nights').select_option('4')
+                assert page.locator('[data-amount]').all_text_contents() == ['$30', '$30', '$30', '$160', '$124']
+                page.locator('#camp-adults').select_option('0')
+                assert page.locator('[data-amount]').first.inner_text() == '$0'
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 guide_browser.close()
                 # A transport failure must not create an empty-but-apparently-healthy catalogue.
                 failed=context.new_page();failed.route('**/data/index.json',lambda route:route.fulfill(status=503,body='Unavailable'))
