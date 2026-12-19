@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T07:51:28Z",
+  "checked_at": "2026-12-19T08:59:13Z",
   "count": 1037,
   "advisory_count": 790,
   "linked_advisory_count": 500,
   "source_park_count": 1052,
   "source_advisory_count": 790,
-  "sha256": "cbd24f78e92eb708abec04454b2ba0efccd85a5ae54bda7f5ba88878ee428ae4",
+  "sha256": "6392e1a3c24af3bf8d06473ff4a147c1e8c0b07d4782ca9fb5517ebb317f9af0",
   "source": "https://bcparks.ca/active-advisories/"
 }
